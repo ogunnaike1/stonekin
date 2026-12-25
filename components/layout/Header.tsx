@@ -58,7 +58,7 @@ export function Header() {
     <header
       className={cx(
         "head",
-        path === "/" ? dark && "is-dark" : "head--solid",
+        path === "/spa" || (path === "/" && dark) ? "is-dark" : path !== "/" && "head--solid",
         stuck && "is-stuck",
         mega && "has-mega",
       )}
@@ -136,9 +136,11 @@ export function Header() {
             }}
           >
             <Icon name="bag" />
-            <span className="count" aria-hidden="true">
-              <b>{count}</b>
-            </span>
+            {count > 0 && (
+              <span className="count" aria-hidden="true">
+                <b>{count}</b>
+              </span>
+            )}
           </Link>
           <Link className={buttonClass({ size: "s" })} href="/book">
             Book appointment

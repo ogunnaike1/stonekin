@@ -273,7 +273,7 @@ export function Shelf() {
               <p className="small">{p.type}</p>
               <p className="row between">
                 <PriceToSupply />
-                <AddToBag id={p.id} name={p.name} />
+                <AddToBag product={p} />
               </p>
             </article>
           </li>

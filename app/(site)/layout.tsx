@@ -1,3 +1,4 @@
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import type { ReactNode } from "react";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Dock } from "@/components/layout/Dock";
@@ -7,7 +8,7 @@ import { OverlayHost } from "@/components/overlays/OverlayHost";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <>
+    <NuqsAdapter>
       <a className="skip" href="#main">
         Skip to content
       </a>
@@ -17,6 +18,6 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <Footer />
       <Dock />
       <OverlayHost />
-    </>
+    </NuqsAdapter>
   );
 }

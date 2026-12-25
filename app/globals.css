@@ -12,5 +12,5 @@
 @import "../styles/base.css" layer(components);
 @import "../styles/components.css" layer(components);
 @import "../styles/home.css" layer(components);
-@import "../styles/overlays.css" layer(components);
+@import "../styles/inner.css" layer(components);
 @import "../styles/journey.css" layer(components);

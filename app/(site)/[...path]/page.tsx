@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PlainPage } from "@/components/layout/PlainPage";
-import { products, productHref, treatmentHref, treatments } from "@/lib/content";
+import { products, productHref } from "@/lib/content";
 
 /* Every address the first page links to that has no page of its own yet (document B, section 1).
    A real page takes its address over by simply existing; then its line here can go. */
 const PAGES: Record<string, string> = {
-  "/treatments": "Treatments",
-  ...Object.fromEntries(treatments.map((t) => [treatmentHref(t), t.name])),
   "/spa": "The spa",
   "/results": "Results",
   "/about": "About",
@@ -19,7 +17,6 @@ const PAGES: Record<string, string> = {
   "/bag": "Your bag",
   "/checkout": "Checkout",
   "/contact": "Contact",
-  "/book": "Book an appointment",
   "/policies/delivery-and-returns": "Delivery and returns",
   "/policies/privacy": "Privacy",
   "/policies/terms": "Terms",

@@ -577,6 +577,97 @@
 }
 
 /* ------------------------------------------------------------- product card */
+.pc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.pc__img {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--color-mist);
+}
+.pc__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t4) var(--ease-settle);
+}
+.pc:hover .pc__img img {
+  transform: scale(1.045);
+}
+.pc__wish {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  color: var(--color-ink);
+}
+.pc__wish[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.pc__act {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform: translateY(102%);
+  transition: transform var(--t2) var(--ease-settle);
+}
+.pc:hover .pc__act,
+.pc:focus-within .pc__act,
+.pc.show .pc__act {
+  transform: none;
+}
+.pc__act button {
+  min-height: 52px;
+  font: 500 var(--text-small)/1 var(--font-lab);
+  background: var(--color-plate);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--color-plate-rim);
+}
+.pc__act button + button {
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+}
+.pc__body {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 4px 14px;
+  padding-top: 16px;
+  align-items: start;
+}
+.pc__body .glyph {
+  margin-top: 7px;
+}
+.pc__type {
+  grid-column: 2/4;
+  font-size: var(--text-small);
+  color: var(--color-moss);
+}
+.pc__flag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  font-size: var(--text-cap);
+  line-height: 1;
+  padding: 8px 10px;
+  background: var(--color-white);
+}
+.pc__act .ico {
+  display: none;
+}
+.drawer--s {
+  height: auto;
+  bottom: auto;
+}
+.pc.sold .pc__img img {
+  opacity: 0.55;
+  filter: saturate(0.4);
+}
 
 /* ------------------------------------------------------------- forms */
 .field {
@@ -590,7 +681,8 @@
 }
 .field input,
 .field select,
-.field textarea {
+.field textarea,
+.sel {
   width: 100%;
   min-height: 54px;
   padding: 12px 16px;
@@ -603,7 +695,12 @@
 .field textarea {
   min-height: 120px;
 }
-.field select {
+.field .hint {
+  font-size: var(--text-small);
+  color: var(--color-moss);
+}
+.field select,
+.sel {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230E2A23' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center;
@@ -615,6 +712,62 @@
   outline: 2px solid var(--color-ink);
   outline-offset: 0;
   border-color: var(--color-ink);
+}
+.field.bad input,
+.field.bad select {
+  border-color: var(--color-error);
+  box-shadow: inset 0 0 0 1px var(--color-error);
+}
+.field .err {
+  color: var(--color-error);
+  font-size: var(--text-small);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.form-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+.form-2 .full {
+  grid-column: 1/-1;
+}
+.choice {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 4px 14px;
+  align-items: start;
+  padding: 18px 18px;
+  border: 1px solid var(--color-rule);
+  margin-top: -1px;
+  cursor: pointer;
+  background: var(--color-white);
+}
+.choice input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--color-rule-2);
+  margin: 2px 0 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.choice input:checked {
+  border-width: 6px;
+  border-color: var(--color-ink);
+}
+.choice.on {
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+  position: relative;
+  z-index: 1;
+}
+.choice .d {
+  grid-column: 2/4;
+  color: var(--color-moss);
+  font-size: var(--text-small);
 }
 .qty {
   display: inline-grid;
@@ -631,8 +784,54 @@
   font-size: 1.2rem;
   line-height: 1;
 }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--color-rule-2);
+  font-size: var(--text-ui);
+  font-weight: 500;
+}
+.chip[aria-pressed="true"],
+.chip[aria-selected="true"],
+.chip.on {
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+}
 
 /* accordion */
+.acc {
+  border-top: 1px solid var(--color-rule-2);
+}
+.acc details {
+  border-bottom: 1px solid var(--color-rule);
+}
+.acc summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  cursor: pointer;
+  font: 400 1.35rem/1.2 var(--font-stone);
+}
+.acc summary::-webkit-details-marker {
+  display: none;
+}
+.acc summary svg {
+  transition: rotate var(--t2) var(--ease-settle);
+}
+.acc details[open] summary svg {
+  rotate: 45deg;
+}
+.acc .in {
+  padding: 0 0 28px;
+  max-width: 62ch;
+}
 
 /* placeholders: honest gaps, drawn as strata. Never lorem ipsum, never invented quotes. */
 .slot {
@@ -718,6 +917,11 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
+}
+.sum .total {
+  border-top: 1px solid var(--color-rule-2);
+  padding-top: 16px;
+  font-size: 1.125rem;
 }
 
 /* footer */
@@ -832,6 +1036,9 @@
   .has-dock .foot {
     padding-bottom: 88px;
   }
+  .form-2 {
+    grid-template-columns: 1fr;
+  }
   .foot__cols {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -849,6 +1056,39 @@
 }
 
 /* phones: quick add is a round button on every picture, because there is no hover */
+@media (max-width: 760px), (hover: none) {
+  .pc__act,
+  .pgrid .pc:not(.show) .pc__act,
+  .p4 .pc:not(.show) .pc__act {
+    left: auto;
+    right: 8px;
+    bottom: 8px;
+    display: block;
+    transform: none;
+  }
+  .pc__act button:first-child {
+    display: none;
+  }
+  .pc__act button + button {
+    width: 46px;
+    height: 46px;
+    min-height: 0;
+    border: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  .pc__act button + button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pc__act .ico {
+    display: block;
+  }
+}
 @media (max-width: 760px) {
   .fault > :last-child:has(.lnk) > span:not(.lnk) {
     display: none;

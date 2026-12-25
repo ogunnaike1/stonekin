@@ -97,7 +97,7 @@ test("leaving takes the camera away, coming back starts it again", async ({ page
   await page.goto("/");
   await live(page);
   await page.locator(".slide--room").getByRole("link", { name: "Book appointment" }).click();
-  await expect(page.getByRole("heading", { name: "Book an appointment" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Book an appointment" })).toBeVisible();
   await expect(page.getByText("This page is not built yet.")).toBeVisible();
   await expect(page.locator("canvas")).toHaveCount(0);
   await expect(page.locator("body")).not.toHaveClass(/is-live/);
@@ -135,17 +135,25 @@ test("overlays open, keep the focus and give it back", async ({ page }) => {
   }
 });
 
-test("the bag counts, changes and remembers", async ({ page }) => {
+test("the bag starts empty, counts, changes and remembers", async ({ page }) => {
   await page.goto("/");
   await live(page);
-  await page.locator('[data-add="essence"]').dispatchEvent("click");
+  await expect(page.locator(".count b")).toHaveCount(0);
   const bag = page.getByRole("dialog", { name: "Your bag" });
-  await expect(bag.getByRole("listitem")).toHaveCount(3);
+  for (const id of ["essence", "serum"]) {
+    await page.locator(`[data-add="${id}"]`).dispatchEvent("click");
+    await expect(bag).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(bag).toHaveCount(0);
+  }
+  await page.locator('[data-add="essence"]').dispatchEvent("click");
+  await expect(bag.getByRole("listitem")).toHaveCount(2);
   await bag.getByRole("button", { name: "One more, Essence" }).click();
   await bag.getByRole("button", { name: "Remove Serum" }).click();
-  await expect(bag.getByRole("listitem")).toHaveCount(2);
+  await expect(bag.getByRole("listitem")).toHaveCount(1);
   await page.reload();
-  await expect(page.locator(".count b")).toHaveText("3");
+  await page.locator('[data-add="essence"]').dispatchEvent("click");
+  await expect(bag.getByRole("listitem")).toContainText("4");
 });
 
 test("no link leads nowhere", async ({ page, request }) => {

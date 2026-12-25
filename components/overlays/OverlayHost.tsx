@@ -4,11 +4,27 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { isCalm, PRESS, SETTLE } from "@/lib/motion";
 import { useBag } from "@/lib/stores/bag";
 import { useShell } from "@/lib/stores/shell";
+import { cx } from "@/lib/css";
+import { useSaved } from "@/lib/stores/saved";
+import { BackInStock } from "./BackInStock";
 import { BagDrawer } from "./BagDrawer";
+import { ChangeStep } from "./ChangeStep";
+import { FilterSheet } from "./FilterSheet";
+import { QuickView } from "./QuickView";
 import { SearchPanel } from "./SearchPanel";
 import { StrataMenu } from "./StrataMenu";
+import { Viewer } from "./Viewer";
 
-const PANELS = { bag: BagDrawer, search: SearchPanel, menu: StrataMenu };
+const PANELS = {
+  bag: BagDrawer,
+  search: SearchPanel,
+  menu: StrataMenu,
+  look: Viewer,
+  quick: QuickView,
+  notify: BackInStock,
+  filter: FilterSheet,
+  change: ChangeStep,
+};
 const CAN_FOCUS = "a[href],button:not([disabled]),input,select,textarea,summary";
 
 /** One overlay at a time. Focus goes in, stays in and comes back; Escape closes; the page behind stands still. */
@@ -16,8 +32,11 @@ export function OverlayHost() {
   const { open, leaving, show, shut, gone } = useShell();
   const ref = useRef<HTMLDivElement>(null);
 
-  // the bag of the last visit, once the page is awake
-  useEffect(() => void useBag.persist.rehydrate(), []);
+  // the bag and the wishes of the last visit, once the page is awake
+  useEffect(() => {
+    void useBag.persist.rehydrate();
+    void useSaved.persist.rehydrate();
+  }, []);
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -109,7 +128,7 @@ export function OverlayHost() {
         }
       }}
     >
-      {open !== "menu" && <div className="veil" />}
+      {open !== "menu" && <div className={cx("veil", open === "look" && "veil--deep")} />}
       <Panel />
     </div>
   );

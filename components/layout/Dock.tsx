@@ -45,7 +45,7 @@ export function Dock() {
           }}
         >
           <Icon name="bag" />
-          Bag, {count}
+          Bag{count > 0 && `, ${count}`}
         </Link>
       ) : (
         <Link href="/contact" className={on("/contact")}>

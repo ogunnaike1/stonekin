@@ -164,6 +164,15 @@ table {
   font-feature-settings: "tnum", "lnum";
   white-space: nowrap;
 }
+.price--l {
+  font-size: 2rem;
+}
+.num {
+  font-family: var(--font-stone);
+  font-size: clamp(4.5rem, 9vw, 8.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+}
 .measure-s {
   max-width: 42ch;
 }
@@ -172,8 +181,23 @@ table {
 }
 
 /* grounds */
+.g-pearl {
+  background: var(--color-pearl);
+}
+.g-white {
+  background: var(--color-white);
+}
+.g-mist {
+  background: var(--color-mist);
+}
 .g-eucalyptus {
   background: var(--color-eucalyptus);
+}
+.g-emerald {
+  color: var(--color-on-dark);
+}
+.g-emerald {
+  background: var(--color-emerald);
 }
 .wrap {
   padding-inline: var(--spacing-gutter);

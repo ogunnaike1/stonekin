@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SplitWordmark } from "@/components/brand/SplitWordmark";
-import { ButtonLink } from "@/components/ui/Button";
 import { nav } from "@/lib/content";
+import { FooterLead } from "./FooterLead";
 
 const HELP = [
   ["Contact", "/contact"],
@@ -17,14 +17,7 @@ export function Footer() {
   return (
     <footer className="foot on-dark">
       <div className="wrap foot__cols">
-        <div className="stack">
-          <p className="e-l measure-s">A skincare clinic and spa. We look first, then we choose.</p>
-          <div className="row">
-            <ButtonLink href="/book" variant="light">
-              Book appointment
-            </ButtonLink>
-          </div>
-        </div>
+        <FooterLead />
         <div>
           <h3>The clinic</h3>
           <ul>

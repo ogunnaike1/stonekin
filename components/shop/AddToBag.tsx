@@ -1,20 +1,29 @@
 "use client";
 
 import { RoundButton } from "@/components/ui/RoundButton";
+import type { Product } from "@/lib/content";
 import { useBag } from "@/lib/stores/bag";
 import { useShell } from "@/lib/stores/shell";
 
-export function AddToBag({ id, name }: { id: string; name: string }) {
+/** Adds one and opens the bag. A sold out product asks for a number instead. */
+export function AddToBag({ product: p }: { product: Pick<Product, "id" | "name" | "soldOut"> }) {
   const add = useBag((s) => s.add);
   const show = useShell((s) => s.show);
-  return (
+  return p.soldOut ? (
+    <RoundButton
+      icon="mail"
+      variant="fill"
+      label={`${p.name} is sold out. Tell me when it is back`}
+      onClick={(e) => show("notify", e.currentTarget, { product: p.id })}
+    />
+  ) : (
     <RoundButton
       icon="plus"
       variant="fill"
-      label={`Add to bag, ${name}`}
-      data-add={id}
+      label={`Add to bag, ${p.name}`}
+      data-add={p.id}
       onClick={(e) => {
-        add(id);
+        add(p.id);
         show("bag", e.currentTarget);
       }}
     />

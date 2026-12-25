@@ -6,8 +6,9 @@ import { Mark } from "@/components/brand/Mark";
 import { Icon } from "@/components/ui/Icon";
 import { Pic } from "@/components/ui/Pic";
 import { RoundButton } from "@/components/ui/RoundButton";
-import { PriceToSupply } from "@/components/ui/ToSupply";
-import { productHref, products, treatmentHref, treatments } from "@/lib/content";
+import { Price } from "@/components/ui/ToSupply";
+import { productHref, shelf, treatmentHref, treatments, wordsOf } from "@/lib/content";
+import { finds } from "@/lib/find";
 
 const TRY = [
   ["back massage", "/treatments?find=back+massage"],
@@ -16,18 +17,11 @@ const TRY = [
   ["cream for daytime", "/shop?find=cream+for+daytime"],
 ] as const;
 
-/** Every word typed has to be somewhere in the name, the line or the other words for it. */
-const matches = (query: string, ...where: (string | undefined)[]) => {
-  const text = where.join(" ").toLowerCase();
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  return words.length > 0 && words.every((w) => text.includes(w));
-};
-
 /** Treatments first, then products. Opens with an example, selected: the first letter typed replaces it. */
 export function SearchPanel() {
   const [query, setQuery] = useState("facial");
-  const foundT = treatments.filter((t) => matches(query, t.name, t.line, t.find));
-  const foundP = products.filter((p) => matches(query, p.name, p.type, p.find));
+  const foundT = treatments.filter((t) => finds(query, wordsOf(t)));
+  const foundP = shelf.filter((p) => finds(query, p.name, p.type, p.find));
   return (
     <div
       className="find"
@@ -99,7 +93,7 @@ export function SearchPanel() {
                   <br />
                   <span className="small muted">{p.type}</span>
                 </span>
-                <PriceToSupply />
+                <Price kobo={p.priceKobo} />
               </Link>
             ))}
           </div>
