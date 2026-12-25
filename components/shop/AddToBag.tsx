@@ -6,7 +6,14 @@ import { useBag } from "@/lib/stores/bag";
 import { useShell } from "@/lib/stores/shell";
 
 /** Adds one and opens the bag. A sold out product asks for a number instead. */
-export function AddToBag({ product: p }: { product: Pick<Product, "id" | "name" | "soldOut"> }) {
+export function AddToBag({
+  product: p,
+  quiet,
+}: {
+  product: Pick<Product, "id" | "name" | "soldOut">;
+  /** On the bag page the line itself appears, so the drawer stays shut. */
+  quiet?: boolean;
+}) {
   const add = useBag((s) => s.add);
   const show = useShell((s) => s.show);
   return p.soldOut ? (
@@ -24,7 +31,7 @@ export function AddToBag({ product: p }: { product: Pick<Product, "id" | "name" 
       data-add={p.id}
       onClick={(e) => {
         add(p.id);
-        show("bag", e.currentTarget);
+        if (!quiet) show("bag", e.currentTarget);
       }}
     />
   );
