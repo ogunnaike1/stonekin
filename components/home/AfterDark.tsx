@@ -9,6 +9,7 @@ import { RoundButton } from "@/components/ui/RoundButton";
 import { PriceToSupply, ToSupply } from "@/components/ui/ToSupply";
 import { productHref, products, treatmentHref, treatments } from "@/lib/content";
 import { css } from "@/lib/css";
+import { HouseRules } from "@/components/clinic/HouseRules";
 import { BeforeAfter } from "./BeforeAfter";
 import { TimeAndPrice, TreatmentOptions } from "./BookingStrip";
 import { place } from "./places";
@@ -127,16 +128,6 @@ export function Reviews() {
   );
 }
 
-const RULES = [
-  ["We look first", "Every visit starts under the lamp. We ask, look, and write it down."],
-  [
-    "A patch test when it matters",
-    "For peels, tints and laser. You wait the full time before we go ahead.",
-  ],
-  ["Clean every time", "Fresh linen, fresh tools, and you can ask to see how they are kept."],
-  ["A name you can check", "You know who is treating you, and what they trained in."],
-] as const;
-
 const Fact = ({ name, children }: { name: ReactNode; children: ReactNode }) => (
   <div>
     <dt>{name}</dt>
@@ -183,14 +174,7 @@ export function Founder() {
           </Fact>
         </dl>
         <h3 className="d-s">Before anything touches your skin</h3>
-        <ol className="rules">
-          {RULES.map(([name, line]) => (
-            <li key={name}>
-              <h3 className="d-s">{name}</h3>
-              <p>{line}</p>
-            </li>
-          ))}
-        </ol>
+        <HouseRules />
         <div className="row">
           <BrokenLink href="/about">Meet the team</BrokenLink>
           <span className="small muted">
