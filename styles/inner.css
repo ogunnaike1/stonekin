@@ -1916,6 +1916,9 @@ li.tc {
   }
 }
 @media (max-width: 760px) {
+  .resg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .tfind > * {
     grid-column: 1/3;
   }

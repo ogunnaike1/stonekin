@@ -1,18 +1,5 @@
 /* Results. A pair is shown only with written consent, the treatment, the number of sessions and both dates.
    There are none yet, so the page shows empty frames and says why. */
-export type ResultPair = {
-  id: string;
-  kind: string;
-  before: string;
-  after: string;
-  treatment: string;
-  sessions: number;
-  dateBefore: string;
-  dateAfter: string;
-};
-
-export const resultPairs: ResultPair[] = [];
-
 export const resultKinds = ["Facials", "Skin treatments", "Laser", "Lashes", "Brows"] as const;
 
 /** Six frames on the wall, and what each one waits for. */
