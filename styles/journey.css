@@ -1,0 +1,1058 @@
+/* ============================================================== the journey: the home page as one road through the clinic
+   Two states share every rule here. Still: each section carries its own picture. Live (.is-live, set by js/journey.js): one fixed canvas behind the whole page, sections pin while the camera waits. */
+.jour {
+  position: relative;
+  isolation: isolate;
+}
+.jour__stage {
+  display: none;
+}
+.jour__cv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.stop {
+  position: relative;
+  min-height: min(100svh, 1100px);
+  overflow: clip;
+  display: grid;
+}
+.stop__pic,
+.stop__pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stop__in {
+  position: relative;
+  min-height: inherit;
+  display: grid;
+  padding: 104px var(--spacing-side) clamp(28px, 5vh, 56px);
+}
+/* a box with the proportions of the picture that covers the section, so words sit on the same spot whatever the window */
+.fit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: max(100%, 177.778svh);
+  height: max(100%, 56.25vw);
+  pointer-events: none;
+}
+.fit > * {
+  pointer-events: auto;
+}
+.jtile {
+  background: var(--color-pearl);
+  color: var(--color-ink);
+  padding: 26px 30px 30px;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  align-content: start;
+  width: min(430px, 100%);
+}
+.jtile .d-l,
+.say .d-l {
+  font-size: clamp(2.6rem, 4.5vw, 4.4rem);
+}
+.jtile .e-m,
+.say .e-m {
+  font-size: clamp(1.12rem, 1.35vw, 1.3125rem);
+}
+.jtile .btn {
+  margin-top: 6px;
+}
+.say {
+  width: min(520px, 46vw);
+  display: grid;
+  gap: clamp(14px, 2.2vh, 22px);
+  justify-items: start;
+  align-content: center;
+  align-self: center;
+}
+.on-dark .say,
+.on-dark.stop {
+  --color-rule: color-mix(in srgb, var(--color-pearl) 30%, transparent);
+  --color-rule-2: color-mix(in srgb, var(--color-pearl) 55%, transparent);
+}
+.on-dark .lnk {
+  color: inherit;
+}
+
+/* live */
+body.is-live {
+  background: transparent;
+}
+html:has(body.is-live) {
+  background: var(--color-mist);
+}
+.is-live .jour__stage {
+  display: block;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: -1;
+  background: var(--color-mist);
+}
+.jour:not(.is-live) .jour__stage:has(canvas) {
+  display: block;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: -2;
+  visibility: hidden;
+}
+.jour__hold {
+  display: none;
+}
+.is-live .jour__hold {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  top: calc(50% + min(32vh, 270px) + 8px);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--color-ink);
+}
+.jour__hold::before {
+  content: "";
+  position: absolute;
+  inset: 8px 6px 8px 10px;
+  background: var(--color-pearl);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 25%, transparent);
+  z-index: -1;
+}
+@media (max-width: 1100px) {
+  .is-live .jour__hold {
+    display: none;
+  }
+}
+.is-live .stop {
+  min-height: 0;
+  height: calc(100svh + var(--hold, 60svh));
+  overflow: visible;
+  display: block;
+}
+.is-live .stop__pic {
+  display: none;
+}
+.is-live .stop__in {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+  overflow: clip;
+}
+.is-live .stop + .stop {
+  margin-top: var(--walk, 34svh);
+}
+.is-live .fit {
+  left: 0;
+  top: 0;
+  translate: none;
+  width: 100%;
+  height: 100%;
+}
+/* live, the script says where a thing stands */
+.is-live .bay,
+.is-live .level,
+.is-live .bottle {
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.is-live .hero {
+  background: transparent;
+  margin-bottom: 46svh;
+}
+.jour ~ *,
+body:has(.jour) .foot {
+  position: relative;
+  z-index: 1;
+}
+.is-live .slide--room picture {
+  opacity: 0;
+}
+
+/* 1. the first screen. Slides 1 and 3 are pictures from the road, so they lie exactly where the canvas will: over the whole window, starting above the bar. The hand-over cannot be seen */
+.hero {
+  --bar: 40px;
+  min-height: 580px;
+}
+.slide--room .slide__img,
+.slide--spa .slide__img {
+  position: absolute;
+  left: 0;
+  top: calc(-1 * var(--bar));
+  height: max(100lvh, calc(100% + var(--bar)));
+  object-position: 50% 50%;
+}
+/* 2. the counter: words hang under each slab and move with it */
+.stop--walk .stop__in {
+  align-items: start;
+}
+.walk__h {
+  width: min(360px, 100%);
+  gap: 10px;
+  padding: 22px 26px 20px;
+}
+.walk__l {
+  display: block;
+}
+.bay {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+}
+.bay__c {
+  position: absolute;
+  left: var(--dx, 0px);
+  top: clamp(34px, 7.2vh, 74px);
+  translate: -50% 0;
+  width: clamp(248px, 22.5vw, 360px);
+  background: var(--color-pearl);
+  color: var(--color-ink);
+  padding: 16px 20px 16px;
+  display: grid;
+  gap: 7px;
+  border-top: 6px solid var(--color-l5);
+}
+.bay__c::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - var(--dx, 0px));
+  bottom: calc(100% + 6px);
+  height: clamp(34px, 7.2vh, 74px);
+  width: 1px;
+  background: var(--color-ink);
+  opacity: 0.55;
+}
+.bay__pic {
+  display: none;
+}
+.bay__f {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  color: var(--color-moss);
+  white-space: nowrap;
+}
+.bay__f .glyph {
+  color: var(--color-ink);
+  margin: 0;
+}
+.bay__f .glyph i.on {
+  background: var(--color-ink);
+}
+.bay .row {
+  gap: 18px;
+  margin-top: 4px;
+}
+.bay .btn--s {
+  min-height: 44px;
+}
+.bay:nth-child(1) .bay__c {
+  border-color: var(--color-l4);
+}
+.bay:nth-child(2) .bay__c {
+  border-color: var(--color-l3);
+}
+.bay:nth-child(3) .bay__c,
+.bay:nth-child(4) .bay__c {
+  border-color: var(--color-l1);
+}
+.bay:nth-child(5) .bay__c {
+  border-color: var(--color-l2);
+}
+.bay:nth-child(9) .bay__c {
+  border-image: linear-gradient(
+      90deg,
+      var(--color-l5) 20%,
+      var(--color-l4) 20% 40%,
+      var(--color-l3) 40% 60%,
+      var(--color-l2) 60% 80%,
+      var(--color-l1) 80%
+    )
+    1;
+  border-width: 6px 0 0;
+}
+
+/* 3. the stone opens: one row beside each stone */
+.stop--open .stop__in {
+  grid-template-rows: auto 1fr auto;
+}
+.open__h {
+  margin-left: 32%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: end;
+}
+.open__h .d-l {
+  font-size: clamp(2.3rem, 3.9vw, 3.8rem);
+  white-space: nowrap;
+}
+.open__h p {
+  max-width: 24em;
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+}
+.is-live .open__h p {
+  opacity: calc(1 - var(--open, 0) * 5);
+}
+.open__l {
+  display: block;
+}
+.level {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+}
+.level__c {
+  position: absolute;
+  left: clamp(76px, 8.4vw, 150px);
+  top: 0;
+  translate: 0 -50%;
+  width: min(62vw, 980px);
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.35fr) minmax(0, 1.25fr);
+  gap: clamp(14px, 2vw, 32px);
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px solid var(--color-rule-2);
+}
+.level__c::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: -1px;
+  width: clamp(26px, 3vw, 56px);
+  height: 1px;
+  background: var(--color-rule-2);
+}
+.level__t {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.level__c p {
+  line-height: 1.42;
+}
+.open__n {
+  grid-row: 3;
+  margin-left: 32%;
+}
+
+/* 4. the visit */
+.stop--arrive .jtile,
+.stop--look .jtile {
+  align-self: end;
+}
+.stop--look .jtile {
+  justify-self: end;
+}
+.stop--hour .jtile--wide {
+  align-self: end;
+  width: 100%;
+  padding: 20px 28px 22px;
+  gap: 16px;
+}
+.hour__t {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.hour__t .lnk {
+  margin-left: 14px;
+}
+.stop--hour .hourbar {
+  margin: 0;
+  width: 100%;
+}
+.stop--hour .hourbar i {
+  height: clamp(44px, 8vh, 84px);
+  margin-bottom: 10px;
+}
+.stop--hour .hourbar .d-s {
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+}
+.stop--hour .hourbar__m {
+  font-size: 1.05rem;
+}
+.stop--hour .hourbar li {
+  gap: 2px;
+}
+
+/* 5. after dark */
+.say__l {
+  width: 100%;
+}
+.say__l a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 13px 0;
+  border-top: 1px solid var(--color-rule-2);
+}
+.say__l li:last-child a {
+  border-bottom: 1px solid var(--color-rule-2);
+}
+.say__l a:hover .d-s {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.stop--spa .say {
+  width: min(400px, 27.4vw);
+}
+.stop--spa .e-l {
+  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+}
+.res {
+  width: min(620px, 46vw);
+  align-self: center;
+  display: grid;
+  gap: 22px;
+}
+.res .tag {
+  color: var(--color-ink);
+}
+.res .slab {
+  grid-column: auto;
+  width: 100%;
+  box-shadow:
+    0 0 0 1px var(--color-brass),
+    0 0 0 10px color-mix(in srgb, var(--color-ink) 35%, transparent),
+    0 30px 60px -24px rgba(0, 0, 0, 0.6);
+}
+.res__t {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding-top: 8px;
+}
+.res__t p {
+  max-width: 44ch;
+}
+.stop--reviews .say {
+  width: min(600px, 46vw);
+}
+.stop--reviews .say > .row {
+  width: 100%;
+}
+.stop--reviews .rev {
+  width: 100%;
+  background: var(--color-pearl);
+  color: var(--color-ink);
+}
+.stop--reviews .rev .muted {
+  color: var(--color-moss);
+}
+.stop--reviews .say {
+  gap: 18px;
+}
+.stop--reviews .say > .muted {
+  background: var(--color-pearl);
+  color: var(--color-moss);
+  margin: -18px 0 0;
+  padding: 0 clamp(26px, 3vw, 44px) clamp(22px, 2.4vw, 34px);
+  width: 100%;
+}
+.stop--reviews .rev.is-on {
+  padding: clamp(26px, 3vw, 44px);
+}
+
+/* 6. the green wall. .quad is bent by the script into the frame it belongs to; .quad__light is the light that falls on that frame in the finished picture (lightmaps.py), so a web picture hangs in the room */
+.quad {
+  position: absolute;
+  left: var(--qx);
+  top: var(--qy);
+  width: var(--qw);
+  height: var(--qh);
+  clip-path: var(--qc);
+}
+.is-live .quad {
+  left: 0;
+  top: 0;
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+  clip-path: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.quad > *,
+.quad img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.quad img {
+  object-fit: cover;
+}
+.quad .quad__light {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.quad .slot {
+  min-height: 0;
+  padding: 22px;
+  font-size: 1.05rem;
+}
+.quad a:focus-visible {
+  outline-offset: -6px;
+  outline-width: 4px;
+}
+.say--right {
+  justify-self: end;
+  width: min(660px, 48vw);
+}
+.say--short {
+  width: min(300px, 24vw);
+}
+.stop--founder .say {
+  gap: clamp(10px, 1.7vh, 18px);
+}
+.stop--founder .cred {
+  margin: 0;
+  width: 100%;
+}
+.stop--founder .rules {
+  width: 100%;
+  gap: 0 28px;
+}
+.stop--founder .rules li {
+  padding: 9px 0 11px;
+  gap: 2px;
+}
+.stop--founder .rules .d-s {
+  font-size: 1.15rem;
+}
+.stop--founder .rules p {
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+.stop--founder .d-l {
+  font-size: clamp(2.2rem, 3.6vw, 3.6rem);
+}
+.say--top {
+  align-self: start;
+  width: min(760px, 62vw);
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 40px;
+  align-items: end;
+}
+.say--top .lnk {
+  grid-column: 2;
+}
+.shelf__l {
+  display: block;
+} /* a label stays inside the margins, even where the picture is cut at the sides */
+.bottle {
+  --half: clamp(75px, 7.2vw, 115px);
+  position: absolute;
+  left: clamp(
+    50% - 50vw + var(--spacing-gutter) + var(--half),
+    var(--x),
+    50% + 50vw - 48px - var(--half)
+  );
+  top: var(--y);
+  width: 0;
+  height: 0;
+}
+.bottle__c {
+  position: absolute;
+  left: 0;
+  top: clamp(12px, 2.2vh, 22px);
+  translate: calc(-50% + var(--dx, 0px)) 0;
+  width: clamp(150px, 14.4vw, 230px);
+  display: grid;
+  gap: 4px;
+}
+.bottle__c .hole {
+  width: 44px;
+  height: 44px;
+}
+.bottle__c .price {
+  font-size: 1.1rem;
+}
+
+/* 7. the street */
+.stop--story .say {
+  align-self: end;
+  width: min(560px, 48vw);
+}
+.stop--story .say > .muted {
+  color: var(--color-on-dark);
+}
+.three {
+  display: grid;
+  gap: 0;
+  width: 100%;
+}
+.three div {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 18px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-rule-2);
+}
+.stop--book .quick {
+  align-self: center;
+}
+.stop--visit .facts {
+  margin: 0;
+  width: 100%;
+}
+.stop--visit .facts dt {
+  color: var(--color-on-dark-2);
+}
+.stop--visit .facts div {
+  border-color: var(--color-rule-2);
+  padding: 12px 0;
+}
+
+/* ------------------------------------------------------------------ still state only */
+.jour:not(.is-live) .stop--walk {
+  min-height: 0;
+  background: var(--color-mist);
+}
+.jour:not(.is-live) .stop--walk .stop__pic {
+  display: none;
+}
+.jour:not(.is-live) .stop--walk .stop__in {
+  padding-block: clamp(72px, 9vw, 120px);
+  gap: 36px;
+}
+.jour:not(.is-live) .walk__h {
+  background: none;
+  padding: 0;
+  width: min(720px, 100%);
+}
+.jour:not(.is-live) .walk__l {
+  position: static;
+  translate: none;
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+.jour:not(.is-live) .bay {
+  position: static;
+  width: auto;
+  height: auto;
+}
+.jour:not(.is-live) .bay__c {
+  position: static;
+  translate: none;
+  width: auto;
+  height: 100%;
+  padding: 0 0 20px;
+  border: 0;
+  align-content: start;
+}
+.jour:not(.is-live) .bay__c::before {
+  display: none;
+}
+.jour:not(.is-live) .bay__c > *:not(.bay__pic) {
+  margin-inline: 20px;
+}
+.jour:not(.is-live) .bay__pic {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 1100px) and (min-aspect-ratio: 1/1) {
+  .open__h .d-l {
+    white-space: normal;
+  }
+  .say--short {
+    width: 30vw;
+  }
+  .bay__c .small:not(.bay__f) {
+    display: none;
+  }
+  .open__h {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* ------------------------------------------------------------------ upright: phones and upright tablets. The thing is above, the words are below */
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    min-height: 600px;
+  }
+  .jour:not(.is-live) .level {
+    left: var(--xm);
+    top: var(--ym);
+  }
+  /* the shelf slides past above; the five products stay put in a list below it, so nobody has to chase a button */
+  .jour .shelf__l {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: 104px;
+    translate: none;
+    width: auto;
+    height: auto;
+    display: grid;
+  }
+  .jour .bottle {
+    position: static;
+    width: auto;
+    height: auto;
+    border-top: 1px solid var(--color-rule-2);
+    will-change: auto;
+  }
+  .jour .bottle__c {
+    position: static;
+    translate: none;
+    width: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 16px;
+    padding: 3px 0;
+  }
+  .jour .bottle__c .row {
+    gap: 20px;
+  }
+  .jour:not(.is-live) .quad {
+    left: var(--qxm);
+    top: var(--qym);
+    width: var(--qwm);
+    height: var(--qhm);
+    clip-path: var(--qcm);
+  }
+  .fit {
+    width: max(100%, 56.25svh);
+    height: max(100%, 177.778vw);
+  }
+  .stop__in {
+    padding: 76px 20px 104px;
+  }
+  .stop {
+    min-height: min(100svh, 1200px);
+  }
+  .is-live .hero {
+    margin-bottom: 0;
+  }
+  .strip-m {
+    padding: 0 20px;
+    position: relative;
+  }
+  .is-live .strip-m {
+    margin-bottom: 44svh;
+  }
+  .strip-m .jtile {
+    width: 100%;
+  }
+  .jtile,
+  .say,
+  .say--right,
+  .res,
+  .stop--reviews .say,
+  .stop--spa .say,
+  .stop--story .say,
+  .say--short {
+    width: 100%;
+    justify-self: stretch;
+    align-self: end;
+  }
+  .jtile {
+    padding: 20px 22px 22px;
+  }
+  .jtile .d-l,
+  .say .d-l {
+    font-size: clamp(2.3rem, 10.4vw, 3.6rem);
+  }
+  .walk__h.jtile {
+    align-self: start;
+  }
+  .walk__h .lnk {
+    align-self: start;
+  }
+  .walk__h {
+    padding: 16px 20px 14px;
+    width: 100%;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+  }
+  .walk__h .d-m {
+    font-size: clamp(1.6rem, 7vw, 2.6rem);
+    grid-column: 1/3;
+  }
+  .walk__h p {
+    font-size: var(--text-small);
+  }
+  .is-live .bay {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: 104px;
+    width: auto;
+    height: auto;
+  }
+  .is-live .bay__c {
+    position: static;
+    translate: none;
+    width: auto;
+  }
+  .is-live .bay__c::before {
+    display: none;
+  }
+  .jour:not(.is-live) .walk__l {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .jour:not(.is-live) .bay__c > *:not(.bay__pic) {
+    margin-inline: 12px;
+  }
+  .open__h {
+    margin: 0;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .open__h .d-l {
+    white-space: normal;
+  }
+  .open__n {
+    margin: 0;
+    grid-row: 2;
+    align-self: start;
+  }
+  .level__t {
+    gap: 0 11px;
+  }
+  .level__c {
+    left: clamp(54px, 15vw, 120px);
+    width: clamp(190px, 65vw, 460px);
+    grid-template-columns: 1fr;
+    gap: 1px;
+    padding: 5px 0;
+  }
+  .level__c .d-s {
+    font-size: 1.18rem;
+  }
+  .level__c p {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+  .level__c > p:not(.level__t) {
+    display: none;
+  }
+  .level__c::before {
+    width: 20px;
+  }
+  .stop--hour .jtile--wide {
+    padding: 16px 18px 18px;
+    gap: 12px;
+  }
+  .stop--hour .hourbar {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stop--hour .hourbar li {
+    flex: none;
+    grid-template-columns: 64px auto 1fr;
+    grid-template-rows: auto;
+    gap: 0 12px;
+    min-height: calc(var(--m) * 2.1px + 20px);
+    align-items: start;
+  }
+  .stop--hour .hourbar i {
+    grid-row: 1;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+  }
+  .stop--hour .hourbar li:last-child {
+    max-width: none;
+    min-width: 0;
+  }
+  .stop--hour .hourbar li > *:not(i) {
+    grid-column: auto;
+    padding-top: 0;
+  }
+  .stop--hour .hourbar p {
+    display: none;
+  }
+  .stop--hour .hourbar li > span {
+    padding: 0;
+    order: 3;
+    text-align: right;
+  }
+  .stop--hour .hour__t .lnk {
+    margin-left: 0;
+  }
+  .stop--social .say {
+    align-self: start;
+    margin-top: calc(46svh - 76px);
+  }
+  .stop--founder .say {
+    gap: 9px;
+  }
+  .stop--founder .say .d-l {
+    font-size: clamp(1.9rem, 8.2vw, 3.2rem);
+  }
+  .stop--founder .rules {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  .stop--founder .rules p {
+    display: none;
+  }
+  .stop--founder .cred {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    font-size: var(--text-small);
+  }
+  .say--top {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    align-self: start;
+  }
+  .say--top .lnk {
+    grid-column: 1;
+  }
+  .bottle__c .small {
+    display: none;
+  }
+  .bottle__c .d-s {
+    font-size: 1.25rem;
+  }
+  .stop--book .quick {
+    align-self: end;
+    width: 100%;
+    padding: 22px 22px 26px;
+    gap: 14px;
+  }
+  .stop--visit .facts div {
+    grid-template-columns: 128px 1fr;
+  }
+  /* here the thing fills the picture, so the words get a ground of their own */
+  .stop--spa .say,
+  .stop--story .say,
+  .stop--visit .say {
+    background: var(--color-deep);
+    padding: 20px 22px 22px;
+  }
+  .res__t {
+    background: var(--color-deep);
+    padding: 14px 18px 18px;
+    justify-self: stretch;
+  }
+  .res .slab {
+    box-shadow: 0 0 0 1px var(--color-brass);
+  }
+  .res {
+    gap: 0;
+  }
+  .stop--spa .e-l {
+    font-size: 1.12rem;
+  }
+  .stop--spa .say__l a {
+    padding: 10px 0;
+  }
+  .stop--reviews .say {
+    background: var(--color-pearl);
+    color: var(--color-ink);
+    padding: 18px 22px 20px;
+    --color-rule: var(--rule-l, color-mix(in srgb, var(--color-ink) 16%, transparent));
+  }
+  .stop--reviews .say > .muted {
+    background: none;
+    margin: 0;
+    padding: 0;
+  }
+  .stop--reviews .rev.is-on {
+    padding: 14px 0 6px;
+    gap: 22px;
+  }
+  .stop--reviews .hole {
+    color: var(--color-ink);
+  }
+  .stop--reviews .say .d-l {
+    font-size: 2rem;
+  }
+  .stop--reviews .say > .row {
+    flex-wrap: nowrap;
+  }
+  .res .tag {
+    color: var(--color-ink);
+  }
+  .res .slab {
+    aspect-ratio: 4/3;
+  }
+  .res__t p {
+    font-size: var(--text-small);
+  }
+}
+/* short phones: the house rules are on the About page, the portrait is only here */
+@media (max-aspect-ratio: 1/1) and (max-height: 780px) {
+  .stop--founder .rules,
+  .stop--founder h3 {
+    display: none;
+  }
+  .jour .shelf__l {
+    bottom: 84px;
+  }
+  .jour .bottle__c {
+    padding: 0;
+  }
+}
+/* landscape tablets and small laptops: the picture is cut at the sides, so the words move in a little */
+@media (max-width: 1240px) and (min-aspect-ratio: 1/1) {
+  .bottle__c .small {
+    display: none;
+  }
+  .is-live .bay__c {
+    width: clamp(248px, 27vw, 330px);
+    gap: 5px;
+    padding: 12px 16px;
+  }
+  .stop--story .say {
+    width: 36vw;
+  }
+  .stop--social .say {
+    width: 22.5vw;
+  }
+  .hero .rail button {
+    font-size: 0;
+    height: 44px;
+    gap: 0;
+    grid-template-rows: 1fr;
+    align-items: center;
+    padding: 0;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    --bar: 36px;
+  }
+}

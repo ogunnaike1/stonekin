@@ -1,7 +1,7 @@
 import localFont from "next/font/local";
 
 const belleza = localFont({
-  src: "./fonts/belleza-400.woff2",
+  src: "../public/fonts/belleza-400.woff2",
   weight: "400",
   variable: "--font-belleza",
   display: "swap",
@@ -9,7 +9,7 @@ const belleza = localFont({
 });
 
 const brygada = localFont({
-  src: "./fonts/brygada1918-var.woff2",
+  src: "../public/fonts/brygada1918-var.woff2",
   weight: "400 600",
   variable: "--font-brygada",
   display: "swap",
@@ -19,7 +19,7 @@ const brygada = localFont({
 // Its own family, because next/font preloads a family whole or not at all.
 // It downloads only on a page that uses var(--font-brygada-italic).
 const brygadaItalic = localFont({
-  src: "./fonts/brygada1918-italic-var.woff2",
+  src: "../public/fonts/brygada1918-italic-var.woff2",
   weight: "400 600",
   style: "italic",
   variable: "--font-brygada-italic",
@@ -29,7 +29,7 @@ const brygadaItalic = localFont({
 });
 
 const commissioner = localFont({
-  src: "./fonts/commissioner-var.woff2",
+  src: "../public/fonts/commissioner-var.woff2",
   weight: "300 700",
   variable: "--font-commissioner",
   display: "swap",

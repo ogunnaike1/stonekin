@@ -1,0 +1,271 @@
+/* The reset and the type classes. They stand in for Tailwind's own reset, so a page measures the same as the reference. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+}
+body {
+  margin: 0;
+  background: var(--color-pearl);
+  color: var(--color-ink);
+  font: 400 var(--text-body)/1.6 var(--font-lab);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+legend {
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: inherit;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+::selection {
+  background: var(--color-eucalyptus);
+  color: var(--color-ink);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  padding: 12px 20px;
+  z-index: 99;
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* type */
+.d-xl,
+.d-l,
+.d-m,
+.d-s {
+  font-family: var(--font-stone);
+  font-weight: 400;
+  text-wrap: balance;
+}
+.d-xl {
+  font-size: var(--text-d-xl);
+  line-height: 0.9;
+  letter-spacing: -0.028em;
+}
+.d-l {
+  font-size: var(--text-d-l);
+  line-height: 0.95;
+  letter-spacing: -0.022em;
+}
+.d-m {
+  font-size: var(--text-d-m);
+  line-height: 1.02;
+  letter-spacing: -0.014em;
+}
+.d-s {
+  font-size: var(--text-d-s);
+  line-height: 1.12;
+  letter-spacing: -0.006em;
+}
+.e-l {
+  font: 400 var(--text-e-l)/1.34 var(--font-skin);
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+.e-m {
+  font: 400 var(--text-e-m)/1.5 var(--font-skin);
+  text-wrap: pretty;
+}
+.small {
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+.cap {
+  font-size: var(--text-cap);
+  line-height: 1.45;
+}
+.muted {
+  color: var(--color-moss);
+}
+.on-dark .muted {
+  color: var(--color-on-dark-2);
+}
+.price {
+  font: 500 1.25rem/1.2 var(--font-skin);
+  font-feature-settings: "tnum", "lnum";
+  white-space: nowrap;
+}
+.measure-s {
+  max-width: 42ch;
+}
+.tbd {
+  border-bottom: 1px dashed currentColor;
+}
+
+/* grounds */
+.g-eucalyptus {
+  background: var(--color-eucalyptus);
+}
+.wrap {
+  padding-inline: var(--spacing-gutter);
+  max-width: 1760px;
+  margin-inline: auto;
+}
+.section {
+  padding-block: var(--spacing-section);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(12px, 1.7vw, 24px);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.between {
+  justify-content: space-between;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* page change: the new page slides over the old one behind a stepped edge, like a bed moving along a fault.
+   Pure CSS, same-origin only; browsers without it simply change page. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: hold 620ms linear both;
+}
+::view-transition-new(root) {
+  animation: fault 620ms var(--ease-shear) both;
+}
+@keyframes hold {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fault {
+  from {
+    clip-path: polygon(
+      0 0,
+      -18% 0,
+      -18% 17%,
+      -8% 17%,
+      -8% 33%,
+      -26% 33%,
+      -26% 61%,
+      -4% 61%,
+      -4% 79%,
+      -20% 79%,
+      -20% 100%,
+      0 100%
+    );
+  }
+  to {
+    clip-path: polygon(
+      0 0,
+      104% 0,
+      104% 17%,
+      114% 17%,
+      114% 33%,
+      102% 33%,
+      102% 61%,
+      118% 61%,
+      118% 79%,
+      106% 79%,
+      106% 100%,
+      0 100%
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

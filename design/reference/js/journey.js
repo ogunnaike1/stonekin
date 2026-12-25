@@ -262,7 +262,7 @@
 
   /* ------------------------------------------------------------------ the page */
   const net = navigator.connection || {},
-    thin = net.saveData || /2g|3g/.test(net.effectiveType || "");
+    thin = net.saveData || /2g/.test(net.effectiveType || "");
   if (calm.matches || thin || location.protocol === "file:" || !window.createImageBitmap) return;
   const kind = innerWidth <= innerHeight ? "m" : "d",
     base = `journey/${kind}/`,

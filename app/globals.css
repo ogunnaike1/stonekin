@@ -1,21 +1,16 @@
-/* Only our own code is searched for class names, never the design package. */
-@import "tailwindcss" source(none);
-@import "../styles/theme.css";
+/* Only our own code is searched for class names, never the design package.
+   Tailwind's reset is left out on purpose: styles/base.css is the design's own. */
+@layer theme, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "../styles/theme.css" layer(theme) theme(static);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "../app";
 @source "../components";
 
-@layer base {
-  html {
-    -webkit-text-size-adjust: 100%;
-  }
-  body {
-    background: var(--color-pearl);
-    color: var(--color-ink);
-    font-family: var(--font-lab);
-    font-size: var(--text-body);
-    line-height: var(--text-body--line-height);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: clip;
-  }
-}
+/* The design's own styles, in the order the reference loads them */
+@import "../styles/strata.css" layer(theme);
+@import "../styles/base.css" layer(components);
+@import "../styles/components.css" layer(components);
+@import "../styles/home.css" layer(components);
+@import "../styles/overlays.css" layer(components);
+@import "../styles/journey.css" layer(components);

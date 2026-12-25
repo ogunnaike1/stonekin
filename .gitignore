@@ -24,6 +24,7 @@ next-env.d.ts
 *.tsbuildinfo
 
 # tests
+/screenshots/
 /coverage/
 /test-results/
 /playwright-report/

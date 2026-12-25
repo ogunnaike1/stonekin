@@ -1,0 +1,20 @@
+/* In-between tones the design draws by hand: the open menu, the page index and the "picture to come" slot.
+   They sit between the tokens of theme.css and are used nowhere else. */
+:root {
+  --bed-3: #bcd3c5;
+  --bed-5: #86b09b;
+  --bed-6: #33705a;
+  --bed-7: #1d5745;
+  --core-3: #c9dacf;
+  --core-5: #8fb8a2;
+  --core-6: #7fae98;
+  --core-8: #4c8069;
+  --core-9: #3b6e58;
+  --core-10: #2c5e4a;
+  --core-11: #21523f;
+  --core-13: #134438;
+  --slot-1: #d3e1d8;
+  --slot-2: #c7d8cd;
+  --slot-3: #dce8e0;
+  --slot-4: #cdddd3;
+}
