@@ -1879,7 +1879,10 @@ li.tc {
 }
 @media (min-width: 1101px) {
   .mrow {
-    grid-template-columns: 1fr 100px 98px 48px;
+    grid-template-columns: 1fr auto auto 48px;
+  }
+  .mrow .tc {
+    white-space: nowrap;
   }
 }
 @media (max-width: 1100px) {
