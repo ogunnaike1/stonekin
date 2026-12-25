@@ -28,6 +28,16 @@ export const spaParts: SpaPart[] = [
   },
 ];
 
+/** What the builder shows before anybody has touched it. */
+export const spaStart = ["spa-therapy", "body-massage"];
+
+/** 105 becomes "1 hour 45 minutes". */
+export function inHours(minutes: number) {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return [h && `${h} hour${h > 1 ? "s" : ""}`, m && `${m} minutes`].filter(Boolean).join(" ");
+}
+
 export const spaQuestions = [
   "What should I bring?",
   "How early should I arrive?",
