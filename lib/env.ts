@@ -5,7 +5,8 @@ import { z } from "zod";
  * Every environment variable the site knows, and what stops working without it.
  *
  * Missing: the site starts, and the server log names the key and what it holds back.
- * Filled in wrongly: the site does not start, and the error names the key.
+ * Filled in wrongly: every page answers with an error until it is corrected, and the server
+ * log names the key.
  * No message ever shows a value.
  */
 const text = z.string().min(1);

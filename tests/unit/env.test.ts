@@ -39,7 +39,7 @@ describe("environment check", () => {
     expect(wrong).toEqual([]);
   });
 
-  it("does not start with a wrong key, and never shows its value", () => {
+  it("refuses a wrong key by name, and never shows its value", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     const start = () => reportEnv({ ...good, PAYSTACK_SECRET_KEY: "pk_test_mixed_up" });
     expect(start).toThrow("PAYSTACK_SECRET_KEY is filled in wrongly");
