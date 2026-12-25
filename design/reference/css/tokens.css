@@ -1,0 +1,101 @@
+/* STONELABSKIN design tokens. Source of truth: tokens/tokens.json in the handoff. */
+@font-face {
+  font-family: "Belleza";
+  src: url("../fonts/belleza-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Brygada 1918";
+  src: url("../fonts/brygada1918-var.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Brygada 1918";
+  src: url("../fonts/brygada1918-italic-var.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Commissioner";
+  src: url("../fonts/commissioner-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  /* grounds */
+  --pearl: #f6f7f2;
+  --white: #ffffff;
+  --mist: #dce7df;
+  --eucalyptus: #a9c7b7;
+  --emerald: #0f3d33;
+  --deep: #0e2a23;
+  /* text */
+  --ink: #0e2a23;
+  --moss: #4a6157;
+  --on-dark: #f6f7f2;
+  --on-dark-2: #b5cbbf;
+  /* brass: metal, not paint. Fine lines and small marks. For words on a light ground use --brass-ink. */
+  --brass: #c39a4e;
+  --brass-ink: #7e5a1c;
+  --edge: #a9c7b7;
+  /* the five beds of the stone, top to bottom: surface to muscle, or last layer to first */
+  --l5: #e8ece4;
+  --l4: #d3e0d4;
+  --l3: #a5c5b2;
+  --l2: #5e937b;
+  --l1: #17503f;
+  /* status */
+  --ok: #1f6a4c;
+  --warn: #7a5200;
+  --error: #9a2f22;
+  /* rules */
+  --rule: rgba(14, 42, 35, 0.18);
+  --rule-2: rgba(14, 42, 35, 0.58);
+  --rule-dark: rgba(246, 247, 242, 0.24);
+  /* glass plate */
+  --plate: rgba(246, 247, 242, 0.76);
+  --plate-dark: rgba(14, 42, 35, 0.56);
+  --plate-rim: rgba(255, 255, 255, 0.62);
+  /* type */
+  --stone: "Belleza", "Optima", "Candara", sans-serif;
+  --skin: "Brygada 1918", "Iowan Old Style", "Palatino Linotype", serif;
+  --lab: "Commissioner", "Gill Sans Nova", "Segoe UI", sans-serif;
+  --d-xl: clamp(3.5rem, 9.4vw, 9.25rem);
+  --d-l: clamp(2.6rem, 5.7vw, 5.5rem);
+  --d-m: clamp(2rem, 3.3vw, 3.25rem);
+  --d-s: clamp(1.5rem, 1.9vw, 1.75rem);
+  --e-l: clamp(1.5rem, 2.05vw, 2rem);
+  --e-m: 1.3125rem;
+  --body: 1.0625rem;
+  --ui: 0.9375rem;
+  --small: 0.875rem;
+  --cap: 0.8125rem;
+  /* space */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --s10: 128px;
+  --s11: 176px;
+  --gutter: clamp(20px, 3.6vw, 56px);
+  --side: max(var(--gutter), calc((100vw - 1760px) / 2 + var(--gutter)));
+  --step: clamp(24px, 4.2vw, 64px);
+  --section: clamp(80px, 11vw, 168px);
+  /* motion */
+  --settle: cubic-bezier(0.16, 0.84, 0.28, 1);
+  --shear: cubic-bezier(0.72, 0, 0.16, 1);
+  --press: cubic-bezier(0.3, 0, 0.2, 1);
+  --t1: 140ms;
+  --t2: 280ms;
+  --t3: 560ms;
+  --t4: 1100ms;
+}

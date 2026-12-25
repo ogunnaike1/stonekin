@@ -1,0 +1,2 @@
+# New dependencies are written with their exact version, never a range.
+savePrefix: ""

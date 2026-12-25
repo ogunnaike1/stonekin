@@ -1,0 +1,12 @@
+# The design package and its copies stay as they were delivered.
+design
+_downloads
+CLAUDE.md
+styles/theme.css
+public
+pnpm-lock.yaml
+.next
+.claude
+playwright-report
+test-results
+next-env.d.ts

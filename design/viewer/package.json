@@ -1,0 +1,12 @@
+{
+  "name": "stonelabskin-turn-view",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild turn.js --bundle --minify --format=esm --outfile=../reference/js/turn.js --legal-comments=eof"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

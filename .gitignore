@@ -1,0 +1,42 @@
+# design package: large files that stay on this Mac
+/_downloads/
+/design/films/
+
+# Blender: scenes and rendered pictures (the scripts, textures, cloth and plans are kept)
+*.blend
+*.blend[0-9]*
+/design/blender/scenes/
+/design/blender/out/
+/design/blender/jour/look/
+/design/blender/jour/d/
+/design/blender/jour/m/
+/design/blender/jour/z/
+/design/blender/__pycache__/
+__pycache__/
+
+# dependencies
+/node_modules/
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# tests
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# keys: never committed
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+*.log
+.vercel
+.claude/settings.local.json
