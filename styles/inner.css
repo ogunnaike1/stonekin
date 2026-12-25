@@ -1958,12 +1958,17 @@ li.tc {
   border: 0;
   transition: opacity var(--t2) var(--ease-settle);
 }
+/* the credit of OpenStreetMap at the foot stays readable */
+.tapmap.is-shown .cap {
+  top: 18px;
+  bottom: auto;
+}
 .tapmap .cap {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 16px;
   align-items: center;
-  right: 18px;
+  max-width: calc(100% - 36px);
 }
 .price--l .tc {
   font-size: var(--text-body);

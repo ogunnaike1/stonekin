@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { buttonClass } from "@/components/ui/Button";
+import { cx } from "@/lib/css";
 
 /** Nigeria from edge to edge. The clinic's own street and a pin take its place once there is an address. */
 const MAP = "https://www.openstreetmap.org/export/embed.html?bbox=2.5,4,14.8,14&layer=mapnik";
@@ -24,8 +25,8 @@ export function TapMap({ children }: { children: ReactNode }) {
   }, [state]);
   const wanted = state === "loading" || state === "shown";
   return (
-    <div className="visit__map tapmap">
-      {children}
+    <div className={cx("visit__map tapmap", state === "shown" && "is-shown")}>
+      {state !== "shown" && children}
       {wanted && (
         <iframe
           title="Map of Nigeria, from OpenStreetMap"

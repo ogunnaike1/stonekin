@@ -10,7 +10,7 @@ export function PlainPage({ title, children }: { title: string; children: ReactN
         <div className="e-m measure">{children}</div>
         <div className="row">
           <ButtonLink href="/">Back to the first page</ButtonLink>
-          <BrokenLink href="/#treatments">See treatments</BrokenLink>
+          <BrokenLink href="/treatments">See treatments</BrokenLink>
         </div>
       </div>
     </main>

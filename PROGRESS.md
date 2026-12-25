@@ -4,18 +4,20 @@ One phase per session, in the order of `design/prompts/`. A phase starts only wh
 
 **Out of order, on request, 25 December 2026: the landing page.** `/` is the finished design, ported from `design/reference/index.html`, with the header, mega menus, dock, overlays, footer and camera. It covers most of phases 1, 2, 6 and 7; what is left of each is under "Left".
 
+**Also on request, 25 December 2026: the pages around it.** `/treatments`, `/treatments/[slug]` (nine), `/spa`, `/results`, `/about`, `/gallery`, `/shop`, `/shop/[slug]` (six), `/contact`, and with them `/bag`, `/wishlist` and the page for a wrong address. Nothing is connected to Supabase, Paystack or WhatsApp yet.
+
 ## Phases
 
 - [ ] **0 Set up** (`00-setup.md`): built, every check passes on the Mac. Open: CI has not run on GitHub yet, there is no repository
 - [ ] **1 System** (`01-system.md`): what the landing page uses is built
 - [ ] **2 Shell** (`02-shell.md`): built, but for the list below
 - [ ] **3 Data** (`03-data.md`), plan first
-- [ ] **4 Treatments** (`04-treatments.md`)
+- [ ] **4 Treatments** (`04-treatments.md`): the pages are built. Open: real names, prices and minutes, from the database
 - [ ] **5 Booking** (`05-booking.md`), plan first
 - [ ] **6 Home** (`06-home.md`): all 16 sections built, moving and still. Open: see below
 - [ ] **7 The journey** (`07-journey.md`), plan first: ported, clean on the Mac. Open: real phones, see below. The clinic can go live after this one, with the shop hidden
-- [ ] **8 Shop** (`08-shop.md`), plan first
-- [ ] **9 Rest** (`09-rest.md`)
+- [ ] **8 Shop** (`08-shop.md`), plan first: shelf, product, bag and wishlist are built, on this device only. Open: stock, prices, delivery, checkout, payment, orders
+- [ ] **9 Rest** (`09-rest.md`): spa, results, about, gallery and contact are built. Open: sending messages, policies, letters
 - [ ] **10 Staff** (`10-staff.md`)
 - [ ] **11 Harden** (`11-harden.md`)
 - [ ] **12 Launch** (`12-launch.md`)
@@ -41,8 +43,7 @@ One phase per session, in the order of `design/prompts/`. A phase starts only wh
 
 - **Styles** are the reference's own, in its order, in one Tailwind `components` layer, with the names of the theme's tokens. Tailwind's own reset is left out; `styles/base.css` is the reset.
 - **`styles/strata.css`** holds the in-between stone tones the design uses and the theme does not name. The only raw hex outside `theme.css`.
-- **Nothing is connected.** The words and lists are in `lib/content.ts` until phase 3. Every price, minute and address is still a "to supply" mark, and those marks also show in a production build, as asked; phase 1 wants them to render nothing there.
-- **The bag starts with the design's two samples**, Serum and Cream. Take them out in phase 8.
+- **Nothing is connected.** The words and lists are in `lib/content/` until phase 3. On the landing page every price, minute and address is still a "to supply" mark, and those marks also show in a production build, as asked; phase 1 wants them to render nothing there.
 - **The day in "Pick a day"** is the design's sample, Thursday 14 January.
 - **Pages not built yet** are listed in `app/(site)/[...path]/page.tsx` and say so. Delete a line there when its page is built.
 - **Laser's Book button leads to a skin check**, because it cannot be booked without one.
@@ -54,7 +55,43 @@ One phase per session, in the order of `design/prompts/`. A phase starts only wh
 - **Fonts moved** to `public/fonts/`.
 - **axe cannot see a canvas**, so its contrast rule is off in the test of the moving page only. `design/checks/contrast.py` measures the words over the still pictures.
 
+### The pages around the landing page
+
+- **Words and data** are typed files in `lib/content/`: `site`, `treatments`, `spa`, `results`, `about`, `gallery`, `shop`, `contact`. What is unknown is `null`, and shows as "Price to confirm", "Time to confirm" and so on. The landing page keeps its ₦00,000 marks, as asked for it before.
+- **21 names of treatments are drafts**, each marked `draft: true` in `lib/content/treatments.ts`. They are common names of that kind, not the clinic's menu. The words on the nine treatment pages, and the order of the steps, are drafts too.
+- **Sample minutes** from the design are kept where the design draws to scale, and called samples on the page: the session (10, 10, 25, 10, 5) and the afternoon at the spa (45, 60, 40).
+- **Samples from the design in the shop**: Cleanser is "New", Day cream is "Sold out". Sold out holds everywhere: it cannot get into the bag, and offers a message instead.
+- **Nothing that needs a skin check can be booked**, not from a button and not by typing it into the address. Its Book button books the skin check. `bookable` in `lib/content/treatments.ts` is the only list; phase 5 puts the same rule in the database.
+- **The address keeps the choices**: `?t=` for treatments (once for each), on the spa page too, where `?t=` alone means nothing chosen; `?find`, `?kind`, `?depth` for treatments; `?layer`, `?kind`, `?stock`, `?find`, `?sort` for the shop; `?about=work` for contact. Library: nuqs. Those pages are drawn per request.
+- **The bag starts empty** and, like the wishlist and "Seen recently", is kept on this device.
+- **Filter by kind** is added to the treatments page as a list beside the search. The design has only the word and the depth.
+- **The depth levels show** on these pages as in the design. The lead practitioner has still to approve them.
+- **Price filter and price order** appear in the shop by themselves once every product has a price.
+- **Results**: six empty frames, each kept for a kind of treatment, so the filter works. No pair is shown before there is written consent.
+- **Controls with nothing behind them say so**: message form, "Tell me when it's back", discount code, letters, "Write a review". Nothing typed there is sent or kept.
+- **The map** asks OpenStreetMap only after a tap, and shows Nigeria without a pin until there is an address.
+- **3D**: `public/turn/turn.js` and `public/models/serum.glb` are the design's own files, fetched on the first press of "Turn it around". Only the serum has a model.
+- **Pictures**: where the design repeats a picture in the next block, ours shows the product's stone instead (set builder, "You are here", "Seen recently").
+- **Narrow screens**: "Price to confirm" is longer than a price, so times and prices go under the name on tablets and phones.
+- **Styles**: `styles/inner.css` is the reference's `inner.css`; what is ours stands at its end, under "ours: not in the reference".
+- **Loading states** are in a `(list)` folder for treatments and shop, so a wrong address below them still answers 404.
+
 ## Left
+
+### From the clinic, before launch
+
+- Menu: names, minutes, prices, who does what, and approval of the depth levels and the nine draft pages.
+- For each treatment: good for, not for, what to do before, aftercare, answers to the questions.
+- Lead practitioner and team: names, portraits with a release, letter, training, registration. Confirmation of the house rules. How the clinic began.
+- WhatsApp, phone, email, address, landmark, hours, social accounts.
+- Products: prices, sizes, ingredients, benefits with sources, skin types, NAFDAC numbers, stock, delivery by state.
+- Photographs of results with written consent, and photographs of the real rooms.
+
+### Of the pages around the landing page
+
+- Booking (phase 5): `/book` lists what was chosen and says it is not built.
+- Checkout, policies and the social addresses are stand-ins.
+- Sending: messages, back in stock, letters, reviews, discount codes.
 
 ### Of phase 1
 
@@ -63,10 +100,8 @@ One phase per session, in the order of `design/prompts/`. A phase starts only wh
 
 ### Of phase 2
 
-- The overlays that open only from pages not built: quick view, filter, change a step, back in stock, the gallery's viewer.
 - The phone's Back button closing an overlay.
 - The animated page change on links inside the site.
-- The designed 404 page.
 
 ### Of phase 6
 
