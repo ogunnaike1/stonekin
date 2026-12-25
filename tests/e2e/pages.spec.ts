@@ -13,6 +13,12 @@ const PAGES = [
   "/results",
   "/about",
   "/gallery",
+  "/shop",
+  "/shop/serum",
+  "/shop/cleanser",
+  "/shop/full-set",
+  "/bag",
+  "/wishlist",
 ];
 
 for (const path of PAGES)
@@ -24,7 +30,7 @@ for (const path of PAGES)
       for (const im of document.images) im.loading = "eager";
       await Promise.all([...document.images].map((im) => im.decode()));
     });
-    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toBeVisible(); // one, and the loading state is over
 
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => [v.id, v.nodes.slice(0, 4).map((n) => n.html)])).toEqual([]);
