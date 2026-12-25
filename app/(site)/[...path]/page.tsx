@@ -6,7 +6,6 @@ import { PlainPage } from "@/components/layout/PlainPage";
    A real page takes its address over by simply existing; then its line here can go. */
 const PAGES: Record<string, string> = {
   "/checkout": "Checkout",
-  "/contact": "Contact",
   "/policies/delivery-and-returns": "Delivery and returns",
   "/policies/privacy": "Privacy",
   "/policies/terms": "Terms",
@@ -20,7 +19,6 @@ const ACCOUNTS: Record<string, string> = {
 
 type Props = { params: Promise<{ path: string[] }> };
 
-export const dynamicParams = false;
 export const generateStaticParams = () =>
   Object.keys({ ...PAGES, ...ACCOUNTS }).map((href) => ({ path: href.slice(1).split("/") }));
 

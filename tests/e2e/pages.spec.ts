@@ -19,6 +19,7 @@ const PAGES = [
   "/shop/full-set",
   "/bag",
   "/wishlist",
+  "/contact",
 ];
 
 for (const path of PAGES)

@@ -58,7 +58,7 @@ export function Header() {
     <header
       className={cx(
         "head",
-        path === "/spa" || (path === "/" && dark) ? "is-dark" : path !== "/" && "head--solid",
+        path === "/spa" || dark ? "is-dark" : path !== "/" && "head--solid",
         stuck && "is-stuck",
         mega && "has-mega",
       )}

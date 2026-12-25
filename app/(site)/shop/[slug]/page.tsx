@@ -23,7 +23,6 @@ import { cx } from "@/lib/css";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
 export const generateStaticParams = () => shelf.map(({ id }) => ({ slug: id }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

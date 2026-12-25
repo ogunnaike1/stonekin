@@ -6,8 +6,6 @@ export const contact: {
   address: string | null;
   landmark: string | null;
   hours: string | null;
-  /** Where the pin goes on the map. */
-  place: { lat: number; lon: number } | null;
 } = {
   whatsapp: null,
   phone: null,
@@ -15,16 +13,16 @@ export const contact: {
   address: null,
   landmark: null,
   hours: null,
-  place: null,
 };
 
+/** The short name can be in the address, as /contact?about=work. */
 export const topics = [
-  "A treatment",
-  "A booking I have made",
-  "The spa",
-  "An order",
-  "Working together",
-  "Something else",
+  ["treatment", "A treatment"],
+  ["booking", "A booking I have made"],
+  ["spa", "The spa"],
+  ["order", "An order"],
+  ["work", "Working together"],
+  ["other", "Something else"],
 ] as const;
 
 export const contactQuestions = [
