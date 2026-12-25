@@ -5,7 +5,15 @@ import { failOnComplaints } from "./clean";
 failOnComplaints();
 
 /** Every page built so far: what is true of all of them. */
-const PAGES = ["/treatments", "/treatments/advanced-facials", "/treatments/laser-and-aesthetics"];
+const PAGES = [
+  "/treatments",
+  "/treatments/advanced-facials",
+  "/treatments/laser-and-aesthetics",
+  "/spa",
+  "/results",
+  "/about",
+  "/gallery",
+];
 
 for (const path of PAGES)
   test(`${path} is sound`, async ({ page, request }) => {

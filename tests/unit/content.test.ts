@@ -5,6 +5,7 @@ import {
   bookable,
   bookHref,
   bookingHref,
+  inHours,
   kindBySlug,
   pictures,
   shelf,
@@ -60,6 +61,15 @@ describe("naira", () => {
     expect(naira(-50_000)).toBe("−₦500");
   });
   it("refuses half a kobo", () => expect(() => naira(10.5)).toThrow(RangeError));
+});
+
+describe("inHours", () => {
+  it.each([
+    [105, "1 hour 45 minutes"],
+    [40, "40 minutes"],
+    [120, "2 hours"],
+    [0, ""],
+  ])("says %i minutes", (minutes, said) => expect(inHours(minutes)).toBe(said));
 });
 
 describe("finds", () => {
