@@ -357,9 +357,21 @@
 .head--solid:not(.is-stuck) .head__plate::after {
   display: none;
 }
-.word {
-  font: 400 1.55rem/1 var(--font-stone);
-  letter-spacing: 0.035em;
+/* ours: the drawn logo. 28 px high at the least, and a quarter of its height kept clear */
+.logo {
+  display: block;
+  height: 42px;
+  width: auto;
+  flex: none;
+  transition: height var(--t2) var(--ease-settle);
+}
+.home {
+  display: grid;
+  align-items: center;
+  min-height: 48px;
+}
+.head.is-stuck .logo {
+  height: 36px;
 }
 .nav {
   display: flex;
@@ -945,26 +957,22 @@
   display: block;
   padding: 7px 0;
 }
-.split {
+/* the logo signs the page from margin to margin; the small print sits in its open corner */
+.sign {
   position: relative;
-  font: 400 calc((100vw - 2 * var(--spacing-gutter)) / 6.97)/0.8 var(--font-stone);
-  letter-spacing: -0.012em;
-  white-space: nowrap;
-  height: 0.86em;
-  margin-inline: var(--spacing-gutter);
-  --cut: 52%;
+  padding-block: 8px 40px;
 }
-.split span {
+.sign .logo {
+  width: 100%;
+  height: auto;
+}
+.sign__small {
   position: absolute;
-  inset: 0;
-  display: block;
-}
-.split .up {
-  clip-path: inset(-20% -5% calc(100% - var(--cut)) -5%);
-}
-.split .dn {
-  clip-path: inset(var(--cut) -5% -20% -5%);
-  transform: translateX(var(--shift, 2.2%));
+  right: var(--spacing-gutter);
+  bottom: 40px;
+  display: grid;
+  gap: 4px;
+  text-align: right;
 }
 
 .only-t {
@@ -1000,8 +1008,19 @@
   .head__act > *:not(.keep) {
     display: none !important;
   }
-  .word {
-    font-size: 1.35rem;
+  .logo {
+    height: 36px;
+  }
+  .head.is-stuck .logo {
+    height: 32px;
+  }
+  .sign {
+    padding-bottom: 28px;
+  }
+  .sign__small {
+    position: static;
+    margin-top: 28px;
+    text-align: left;
   }
   .dock {
     position: fixed;

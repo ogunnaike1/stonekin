@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { Logo } from "@/components/brand/Logo";
 import { Mark } from "@/components/brand/Mark";
 import { Icon } from "@/components/ui/Icon";
 import { RoundButton } from "@/components/ui/RoundButton";
@@ -25,9 +26,7 @@ export function StrataMenu() {
         className="beds__top"
         style={{ background: "var(--color-l5)", color: "var(--color-ink)" }}
       >
-        <span className="word" style={{ fontSize: "1.35rem" }}>
-          STONELABSKIN
-        </span>
+        <Logo label="STONELABSKIN" />
         <RoundButton icon="x" label="Close menu" variant="bare" data-close data-first />
       </div>
       {BEDS.map(([name, href, ground, text]) => (

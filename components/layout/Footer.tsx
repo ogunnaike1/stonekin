@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SplitWordmark } from "@/components/brand/SplitWordmark";
+import { Logo } from "@/components/brand/Logo";
 import { nav } from "@/lib/content";
 import { FooterLead } from "./FooterLead";
 
@@ -59,10 +59,12 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <SplitWordmark />
-      <div className="wrap between row small muted" style={{ paddingBlock: "24px 30px" }}>
-        <span>© 2026 STONELABSKIN</span>
-        <span>Prices in naira, VAT shown at checkout</span>
+      <div className="wrap sign">
+        <Logo />
+        <p className="sign__small small muted">
+          <span>© 2026 STONELABSKIN</span>
+          <span>Prices in naira, VAT shown at checkout</span>
+        </p>
       </div>
     </footer>
   );

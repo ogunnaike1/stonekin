@@ -76,6 +76,13 @@ One phase per session, in the order of `design/prompts/`. A phase starts only wh
 - **Styles**: `styles/inner.css` is the reference's `inner.css`; what is ours stands at its end, under "ours: not in the reference".
 - **Loading states** are in a `(list)` folder for treatments and shop, so a wrong address below them still answers 404.
 
+### The logo
+
+- Chosen on 26 December 2026: A, the shared letters. One tall S and N serve STONELAB and SKIN. Every letter is drawn, none comes from a font.
+- Files are in `design/logo/files/`, the rules of use in `design/logo/guide.html`. `design/logo/source/deliver.py` writes the files, `app/icon.svg` and `components/brand/logo-paths.ts`; change the drawing there.
+- It replaces the name set in Belleza in the header, the menu and the footer, so these three differ from the reference on purpose. The footer's cut wordmark is gone: the logo stands whole from margin to margin, with the small print in its open corner.
+- 42 px high in the header, 36 once stuck; 36 and 32 on phones. Never under 28.
+
 ## Left
 
 ### From the clinic, before launch
@@ -120,3 +127,8 @@ One phase per session, in the order of `design/prompts/`. A phase starts only wh
 ### Of phase 0
 
 - Connect a GitHub repository and see CI pass there. Then tick phase 0.
+
+### Of the logo
+
+- The pictures still carry the old lettering: the brass letters on the wall in "After dark", and the labels on the bottles (pictures and the 3D serum). They need rendering again in Blender with `design/logo/files/full-brass.svg` and `short-*.svg`.
+- A check of the name and the logo at the Nigerian trademarks registry.

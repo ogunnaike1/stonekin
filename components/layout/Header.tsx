@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Logo } from "@/components/brand/Logo";
 import { buttonClass } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { RoundButton } from "@/components/ui/RoundButton";
@@ -75,8 +76,8 @@ export function Header() {
         <div className="head__clip">
           <div className="head__plate plate" />
         </div>
-        <Link className="word" href="/" aria-label="STONELABSKIN, home">
-          STONELABSKIN
+        <Link className="home" href="/" aria-label="STONELABSKIN, home">
+          <Logo />
         </Link>
         <nav className="nav" aria-label="Main">
           {nav.map(({ name, href, mega: which }) =>
